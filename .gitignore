@@ -14,3 +14,9 @@ data/raw/
 .DS_Store
 Thumbs.db
 
+# Bulk RNA-seq
+01-bulk-rnaseq/data/raw/
+01-bulk-rnaseq/data/processed/clean/
+*.fastq
+*.fastq.gz
+*.sra

@@ -1,0 +1,35 @@
+fastp Summary - Day 2 (Oct 10, 2026)
+=====================================
+
+Parameters:
+  --detect_adapter_for_pe       : auto-detect paired-end adapters
+  --qualified_quality_phred 20  : minimum base quality Q20
+  --length_required 30          : discard reads shorter than 30 bp
+  --thread 4                    : CPU threads per sample
+
+Per-sample results:
+
+Sample      | Reads in   | Reads out  | Q30 raw | Q30 clean | Dup    | Adapters
+------------|-----------:|-----------:|--------:|----------:|-------:|--------:
+SRR1039508  | 45,871,042 | 44,777,010 |  96.4%  |   97.2%   |  7.07% | 260,067
+SRR1039509  | 42,311,414 | 40,840,568 |  96.2%  |   97.2%   |  6.70% | 261,116
+SRR1039512  | 56,272,564 | 54,175,802 |  94.7%  |   95.9%   | 11.80% | 166,282
+SRR1039513  | 33,646,176 | 31,995,458 |  93.0%  |   94.7%   |  7.43% | 100,982
+
+Totals:
+  Reads in:   ~178 million pairs
+  Reads out:  ~172 million pairs
+  Retention:  ~96.5%
+  Clean size: ~10 GB
+  Raw size:   ~8.6 GB (deleted to save disk)
+
+Interpretation:
+  - All samples pass Q30 > 94% after trimming
+  - Duplication acceptable (not over-amplified)
+  - Insert size 95 bp (typical Illumina PE)
+  - Ready for Salmon quantification
+
+Notes:
+  - SRR1039513 had minor warning (unmatched reads); auto-handled
+  - FastQC on SRR1039512_1 raw file timed out once; retried with
+    --memory 500 and succeeded

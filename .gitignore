@@ -24,3 +24,10 @@ Thumbs.db
 # Bulk RNA-seq - QC outputs (large intermediate)
 01-bulk-rnaseq/results/qc/*/fastqc/
 01-bulk-rnaseq/results/qc/*/multiqc/*_data/
+
+# Bulk RNA-seq - Salmon reference (large)
+01-bulk-rnaseq/data/raw/reference/
+01-bulk-rnaseq/results/qc/day3_log.txt
+
+# Bulk RNA-seq - logs (intermediate)
+01-bulk-rnaseq/results/qc/day*_log.txt

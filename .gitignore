@@ -31,3 +31,9 @@ Thumbs.db
 
 # Bulk RNA-seq - logs (intermediate)
 01-bulk-rnaseq/results/qc/day*_log.txt
+
+# Bulk RNA-seq - Salmon intermediates (large)
+01-bulk-rnaseq/results/salmon/*/aux_info/
+01-bulk-rnaseq/results/salmon/*/logs/
+01-bulk-rnaseq/results/salmon/multiqc/multiqc_salmon_data/
+01-bulk-rnaseq/results/qc/day4_log.txt

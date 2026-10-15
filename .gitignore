@@ -38,3 +38,8 @@ Thumbs.db
 01-bulk-rnaseq/results/salmon/*/logs/
 01-bulk-rnaseq/results/salmon/multiqc/multiqc_salmon_data/
 01-bulk-rnaseq/results/qc/day4_log.txt
+
+# renv (local library, not needed on GitHub)
+01-bulk-rnaseq/renv/library/
+01-bulk-rnaseq/renv/staging/
+01-bulk-rnaseq/renv/sandbox/

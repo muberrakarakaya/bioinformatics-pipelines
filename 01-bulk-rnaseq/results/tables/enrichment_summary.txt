@@ -1,0 +1,99 @@
+Enrichment Summary - Day 7
+===========================
+
+Input:
+  Total genes in DE result: 17,348
+  Significant (padj<0.05, |LFC|>1): 572
+  Up: 328
+  Down: 244
+  Entrez sig: 551
+  Entrez universe: 15,002
+
+Enrichment counts:
+  GO BP terms: 205
+  GO MF terms: 12
+  GO CC terms: 4
+  KEGG pathways: 19
+
+Top 10 GO Biological Process:
+  GO:0001503 | ossification | padj=1.56e-07
+  GO:0003013 | circulatory system process | padj=9.17e-07
+  GO:0030198 | extracellular matrix organization | padj=1.02e-06
+  GO:0007411 | axon guidance | padj=1.99e-06
+  GO:0045596 | negative regulation of cell differentiation | padj=3.84e-06
+  GO:0030335 | positive regulation of cell migration | padj=4.93e-06
+  GO:0048514 | blood vessel morphogenesis | padj=7.98e-06
+  GO:0043408 | regulation of MAPK cascade | padj=9.02e-06
+  GO:0040017 | positive regulation of locomotion | padj=1.46e-05
+  GO:0044057 | regulation of system process | padj=3.68e-05
+
+Top 10 KEGG Pathways:
+  hsa04933 | AGE-RAGE signaling pathway in diabetic complications | padj=0.00219
+  hsa04820 | Cytoskeleton in muscle cells | padj=0.00969
+  hsa04060 | Cytokine-cytokine receptor interaction | padj=0.00969
+  hsa05200 | Pathways in cancer | padj=0.00969
+  hsa05217 | Basal cell carcinoma | padj=0.0202
+  hsa05146 | Amoebiasis | padj=0.0202
+  hsa04068 | FoxO signaling pathway | padj=0.0202
+  hsa04518 | Integrin signaling | padj=0.0336
+  hsa04923 | Regulation of lipolysis in adipocytes | padj=0.0336
+  hsa05414 | Dilated cardiomyopathy | padj=0.0336
+
+Session info:
+R version 4.5.2 (2025-10-31)
+Platform: aarch64-apple-darwin20
+Running under: macOS 27.0.1
+
+Matrix products: default
+BLAS:   /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libBLAS.dylib 
+LAPACK: /Library/Frameworks/R.framework/Versions/4.5-arm64/Resources/lib/libRlapack.dylib;  LAPACK version 3.12.1
+
+locale:
+[1] C
+
+time zone: Europe/Istanbul
+tzcode source: internal
+
+attached base packages:
+[1] stats4    stats     graphics  grDevices utils     datasets  methods  
+[8] base     
+
+other attached packages:
+[1] org.Hs.eg.db_3.22.0    AnnotationDbi_1.72.0   IRanges_2.44.0        
+[4] S4Vectors_0.48.1       Biobase_2.70.0         BiocGenerics_0.56.0   
+[7] generics_0.1.4         clusterProfiler_4.18.4
+
+loaded via a namespace (and not attached):
+ [1] DBI_1.3.0               gson_0.2.1              rlang_1.3.0            
+ [4] magrittr_2.0.5          DOSE_4.4.0              otel_0.2.0             
+ [7] compiler_4.5.2          RSQLite_3.53.3          png_0.1-9              
+[10] systemfonts_1.3.2       vctrs_0.7.3             reshape2_1.4.5         
+[13] stringr_1.6.0           pkgconfig_2.0.3         crayon_1.5.3           
+[16] fastmap_1.2.0           XVector_0.50.0          enrichplot_1.30.5      
+[19] purrr_1.2.2             bit_4.6.0               cachem_1.1.0           
+[22] aplot_0.3.1             jsonlite_2.0.0          blob_1.3.0             
+[25] tidydr_0.0.6            BiocParallel_1.44.0     tweenr_2.0.3           
+[28] parallel_4.5.2          cluster_2.1.8.3         R6_2.6.1               
+[31] stringi_1.8.9           RColorBrewer_1.1-3      GOSemSim_2.36.0        
+[34] Rcpp_1.1.2              Seqinfo_1.0.0           ggtangle_0.1.2         
+[37] R.utils_2.13.0          Matrix_1.7-6            splines_4.5.2          
+[40] igraph_2.3.3            tidyselect_1.2.1        qvalue_2.42.0          
+[43] codetools_0.2-20        lattice_0.23-1          tibble_3.3.1           
+[46] plyr_1.8.9              treeio_1.34.0           withr_3.0.3            
+[49] KEGGREST_1.50.0         S7_0.2.2                gridGraphics_0.5-1     
+[52] scatterpie_0.2.6        polyclip_1.10-7         Biostrings_2.78.0      
+[55] pillar_1.11.1           ggtree_4.0.5            ggfun_0.2.1            
+[58] ggplot2_4.0.3           scales_1.4.0            tidytree_0.4.8         
+[61] glue_1.8.1              gdtools_0.5.1           lazyeval_0.2.3         
+[64] tools_4.5.2             ggnewscale_0.5.2        data.table_1.18.6.1    
+[67] fgsea_1.36.2            ggiraph_0.9.6           fs_2.1.0               
+[70] fastmatch_1.1-8         cowplot_1.2.0           grid_4.5.2             
+[73] tidyr_1.3.2             ape_5.8-1               nlme_3.1-170           
+[76] patchwork_1.3.2         ggforce_0.5.0           cli_3.6.6              
+[79] rappdirs_0.3.4          fontBitstreamVera_0.1.1 dplyr_1.2.1            
+[82] gtable_0.3.6            R.methodsS3_1.8.2       yulab.utils_0.2.5      
+[85] digest_0.6.39           fontquiver_0.2.1        ggrepel_0.9.8          
+[88] ggplotify_0.1.3         htmlwidgets_1.6.4       farver_2.1.2           
+[91] memoise_2.0.1           htmltools_0.5.9         R.oo_1.27.1            
+[94] lifecycle_1.0.5         httr_1.4.9              GO.db_3.22.0           
+[97] fontLiberation_0.1.0    bit64_4.8.4             MASS_7.3-66            

@@ -1,0 +1,278 @@
+---
+title: "Bulk RNA-Seq Analysis: Airway Smooth Muscle Response to Dexamethasone"
+author: "Müberra Karakaya"
+date: "`r Sys.Date()`"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    toc_depth: 3
+    theme: flatly
+    highlight: tango
+    code_folding: hide
+    df_print: paged
+    self_contained: true
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+  echo = FALSE, warning = FALSE, message = FALSE,
+  fig.align = "center", fig.width = 8, fig.height = 6, dpi = 120
+)
+suppressPackageStartupMessages(library(DT))
+```
+
+# Introduction
+
+## Dataset
+
+This report presents a complete bulk RNA-Seq analysis of the **GSE52778** dataset from Himes et al. (2014, *PLoS ONE*). The study investigates the transcriptomic response of human airway smooth muscle cells to **dexamethasone**, a synthetic glucocorticoid used to treat asthma and inflammatory diseases.
+
+| Attribute | Value |
+|-----------|-------|
+| GEO accession | GSE52778 |
+| Organism | *Homo sapiens* |
+| Tissue | Airway smooth muscle cells |
+| Cell lines | N61311, N052611 |
+| Treatment | 1 uM dexamethasone |
+| Duration | 18 hours |
+| Design | Paired treated vs. untreated |
+
+## Samples
+
+```{r samples-table}
+samples_df <- data.frame(
+  SRA_Run = c("SRR1039508", "SRR1039509", "SRR1039512", "SRR1039513"),
+  Cell_line = c("N61311", "N61311", "N052611", "N052611"),
+  Condition = c("Control", "Treated", "Control", "Treated")
+)
+datatable(samples_df, options = list(dom = "t"), rownames = FALSE)
+```
+
+## Pipeline
+
+The analysis follows a modern, low-RAM workflow:
+
+```
+FASTQ -> FastQC -> fastp -> Salmon -> tximport -> DESeq2 -> GO/KEGG
+```
+
+**Key advantages:**
+- **Salmon**: alignment-free quantification, ~2 GB RAM (vs ~30 GB for STAR)
+- **tximport**: transcript-to-gene aggregation with bias correction
+- **DESeq2**: negative binomial GLM for differential expression
+- **clusterProfiler**: GO and KEGG enrichment
+
+# Methods
+
+## Quality Control and Trimming
+
+Raw FASTQ files were assessed with **FastQC** (v0.13.0), summarized with **MultiQC** (v1.35), and trimmed with **fastp** (v1.4.0):
+
+- Adapter detection: `--detect_adapter_for_pe`
+- Quality filtering: `--qualified_quality_phred 20`
+- Length filtering: `--length_required 30`
+
+```{r qc-summary}
+qc_summary <- data.frame(
+  Sample      = c("SRR1039508", "SRR1039509", "SRR1039512", "SRR1039513"),
+  Reads_in_M  = c(45.9, 42.3, 56.3, 33.6),
+  Reads_out_M = c(44.8, 40.8, 54.2, 32.0),
+  Retention   = c("97.6%", "96.5%", "96.3%", "95.1%"),
+  Q30_raw     = c("96.4%", "96.2%", "94.7%", "93.0%"),
+  Q30_clean   = c("97.2%", "97.2%", "95.9%", "94.7%"),
+  Dup         = c("7.1%", "6.7%", "11.8%", "7.4%")
+)
+datatable(qc_summary, options = list(dom = "t"), rownames = FALSE)
+```
+
+## Transcript Quantification
+
+Cleaned reads were quantified against the **GENCODE v44** transcriptome using **Salmon v2.8.0** with its new piscem index format (627 MB).
+
+```{r quant-summary}
+quant_df <- data.frame(
+  Sample       = c("SRR1039508", "SRR1039509", "SRR1039512", "SRR1039513"),
+  Mapping_rate = c("95.32%", "95.17%", "95.65%", "96.26%"),
+  Library_type = c("IU", "IU", "IU", "IU")
+)
+datatable(quant_df, options = list(dom = "t"), rownames = FALSE)
+```
+
+**Library type:** IU (inward, unstranded) - verified by lib_format_counts.json.
+
+## Differential Expression
+
+Transcript counts were imported at gene level with **tximport** (v1.38.2) and analyzed with **DESeq2** using the design formula:
+
+```r
+~ cell_line + condition
+```
+
+Pre-filtering removed genes with `rowSums(counts >= 10) < 2`.
+
+# Results
+
+## Quality Control
+
+### Raw reads
+
+```{r multiqc-raw-link, results='asis'}
+if (file.exists("results/qc/before/multiqc/multiqc_report_raw.html")) {
+  cat('<p><a href="results/qc/before/multiqc/multiqc_report_raw.html" target="_blank">Open raw MultiQC report</a></p>')
+}
+```
+
+### Clean reads
+
+```{r multiqc-clean-link, results='asis'}
+if (file.exists("results/qc/after/multiqc/multiqc_report_clean.html")) {
+  cat('<p><a href="results/qc/after/multiqc/multiqc_report_clean.html" target="_blank">Open clean MultiQC report</a></p>')
+}
+```
+
+## Principal Component Analysis
+
+```{r pca, out.width="80%"}
+knitr::include_graphics("results/figures/pca.png")
+```
+
+**Interpretation:**
+- PC1 (65% variance): separates condition (control vs treated)
+- PC2 (32% variance): separates cell line (N61311 vs N052611)
+- Replicates cluster tightly within conditions
+- No batch effects detected
+
+## Differential Expression
+
+**572 genes** pass the threshold (padj < 0.05, |log2FC| > 1):
+- 328 up-regulated
+- 244 down-regulated
+
+### Volcano plot
+
+```{r volcano, out.width="90%"}
+knitr::include_graphics("results/figures/volcano.png")
+```
+
+### MA plot
+
+```{r ma-plot, out.width="80%"}
+knitr::include_graphics("results/figures/ma_plot.png")
+```
+
+### Top 50 DE genes
+
+```{r heatmap, out.width="80%"}
+knitr::include_graphics("results/figures/heatmap_top50.png")
+```
+
+### Top 10 DE genes
+
+```{r top-de}
+res <- read.csv("results/tables/deseq2_annotated.csv")
+top10 <- head(res[order(res$padj), c("symbol", "log2FoldChange", "padj")], 10)
+top10$log2FoldChange <- round(top10$log2FoldChange, 2)
+top10$padj <- formatC(top10$padj, format = "e", digits = 1)
+datatable(top10, options = list(dom = "t"), rownames = FALSE,
+          colnames = c("Gene", "log2FC", "padj"))
+```
+
+**Top finding:** CRISPLD2 ranks #10 by padj (log2FC = +2.86), confirming the original Himes et al. 2014 discovery.
+
+## Functional Enrichment
+
+### GO Biological Process
+
+```{r go-dotplot, out.width="90%"}
+knitr::include_graphics("results/figures/go_dotplot.png")
+```
+
+### GO gene-concept network
+
+```{r go-cnetplot, out.width="100%"}
+knitr::include_graphics("results/figures/go_cnetplot.png")
+```
+
+### KEGG pathways
+
+```{r kegg-dotplot, out.width="90%"}
+knitr::include_graphics("results/figures/kegg_dotplot.png")
+```
+
+### Top enriched GO terms
+
+```{r top-terms}
+go_bp <- read.csv("results/tables/go_bp.csv")
+top_go <- head(go_bp[order(go_bp$p.adjust),
+                     c("ID", "Description", "p.adjust", "Count")], 10)
+top_go$p.adjust <- formatC(top_go$p.adjust, format = "e", digits = 1)
+datatable(top_go, options = list(dom = "t"), rownames = FALSE,
+          colnames = c("GO ID", "Term", "padj", "Count"))
+```
+
+# Biological Interpretation
+
+## Glucocorticoid Response Confirmed
+
+The top DE genes include canonical glucocorticoid receptor (GR) targets:
+
+- **FKBP5** (padj ~10^-144) - feedback regulator of GR
+- **TSC22D3/GILZ** (padj ~10^-96) - anti-inflammatory mediator
+- **DUSP1/MKP-1** (padj ~10^-68) - MAPK pathway suppressor
+- **ZBTB16/PLZF** (padj ~10^-121) - transcription factor
+
+This confirms that dexamethasone activates the GR signaling pathway in airway smooth muscle cells.
+
+## CRISPLD2 Validation
+
+**CRISPLD2** is the #10 DE gene by padj (log2FC = +2.86), matching the main finding of Himes et al. (2014). This validates both the pipeline and the biological relevance of the dataset.
+
+## ECM Remodeling Signature
+
+The top enriched GO Biological Process term is **"extracellular matrix organization"** (padj = 1.0e-06), driven by:
+
+- Collagens: COL1A1, COL4A1, COL4A4, COL11A1, COL27A1
+- Laminins: LAMA2, LAMA3
+- Others: POSTN, LOXL2, MMP15, ADAMTS1
+
+This suggests glucocorticoids drive ECM turnover in airway smooth muscle, which may be relevant to airway remodeling in asthma.
+
+## Vascular Signaling
+
+Multiple vascular genes are enriched: **VEGFA**, **TGFB2**, **CXCL12**, **AGT**, **AGTR1**. This suggests altered vascular tone or angiogenesis.
+
+## Ossification / Differentiation
+
+An unexpected but strong signal: **ossification** (GO:0001503) with genes **ZBTB16**, **SOX9**, **GLI2**, **SMO**, **PPARG**, **COL1A1**. This may indicate a shift toward osteogenic/fibrotic phenotype in response to glucocorticoids.
+
+## Comparison with Published Study
+
+| Feature | Himes et al. 2014 | This analysis |
+|---------|-------------------|---------------|
+| Dataset | GSE52778 | GSE52778 |
+| Method | Microarray + limma | RNA-Seq + DESeq2 |
+| CRISPLD2 rank | Top finding | #10 by padj |
+| Direction | Up-regulated | Up-regulated |
+
+Our results strongly align with the published paper, confirming both the pipeline and the biological interpretation.
+
+# Conclusion
+
+This project demonstrates a complete, reproducible, low-RAM RNA-Seq pipeline from raw FASTQ to functional enrichment. Key achievements:
+
+1. **Modern pipeline**: Salmon + tximport + DESeq2, no alignment required
+2. **Low resource footprint**: ~2 GB peak RAM (vs ~30 GB with STAR)
+3. **Biological validity**: Confirmed CRISPLD2 and canonical GR targets
+4. **Reproducibility**: renv.lock + conda environment + versioned scripts
+5. **Documentation**: 6 interpretation notes + this report
+
+# Session Information
+
+```{r session-info}
+sessionInfo()
+```
+
+---
+
+*Report generated on `r Sys.Date()` using R Markdown.*

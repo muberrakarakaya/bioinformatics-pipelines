@@ -1,12 +1,15 @@
-# Bioinfo- Systems Biology Pipeline
+# Bioinformatics Pipelines
 
-A reproducible pipeline from transcriptomics to WGCNA co-expression and drug repositioning.
+A collection of reproducible bioinformatics workflows for transcriptomics, 
+genomics, and systems biology analysis.
 
-## Structure
-- `scripts/`  R scripts for download, normalization, WGCNA, etc.
-- `reports/`  R Markdown reports and figures
-- `data/`  raw and processed data (large files ignored)
-- `docs/`  diagrams, notes
+## Projects
+
+| # | Project | Status | Description |
+|---|---------|--------|-------------|
+| 01 | [Bulk RNA-Seq](01-bulk-rnaseq/) |  Complete | Airway smooth muscle + dexamethasone (GSE52778) |
+| 02 | *(planned)* ChIP-seq |  | Histone modifications analysis |
+| 03 | *(planned)* Single-cell RNA-Seq |  | Cell type heterogeneity |
 
 ## Tools
 - R 4.1.1, RStudio

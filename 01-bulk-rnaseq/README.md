@@ -90,8 +90,8 @@ Alignment: None. Salmon is alignment-free.
 ## How to Run
 
 ```bash
-git clone https://github.com/muberrakarakaya/Bioinfo-.git
-cd Bioinfo-/01-bulk-rnaseq
+git clone https://github.com/muberrakarakaya/bioinformatics-pipelines.git
+cd bioinformatics-pipelines/01-bulk-rnaseq
 
 bash scripts/00_setup.sh
 conda activate rnaseq
@@ -122,7 +122,7 @@ ki adm: README gncelle + commit + push.
 1. README'yi gncelle
 
 bash
-cd ~/Desktop/Bioinfo-/01-bulk-rnaseq
+cd ~/Desktop/bioinformatics-pipelines/01-bulk-rnaseq
 nano README.md
 nano aldnda: Ctrl+K tuuna art arda bas, tm satrlar sil. Sonra unu yaptr:
 
@@ -222,8 +222,8 @@ Alignment: None. Salmon is alignment-free.
 ## How to Run
 
 ```bash
-git clone https://github.com/muberrakarakaya/Bioinfo-.git
-cd Bioinfo-/01-bulk-rnaseq
+git clone https://github.com/muberrakarakaya/bioinformatics-pipelines.git
+cd bioinformatics-pipelines/01-bulk-rnaseq
 
 bash scripts/00_setup.sh
 conda activate rnaseq
@@ -291,7 +291,7 @@ Status: Complete grmelisin.
 3. Commit + push
 
 bash
-cd ~/Desktop/Bioinfo-
+cd ~/Desktop/bioinformatics-pipelines
 
 git add .gitignore
 git add 01-bulk-rnaseq/README.md
@@ -338,7 +338,7 @@ df -h ~ | tail -1
 5. Bana yaptr
 
 bash
-cd ~/Desktop/Bioinfo-
+cd ~/Desktop/bioinformatics-pipelines
 git log --oneline -8
 echo "---"
 git status
@@ -371,7 +371,6 @@ tek bir kopya eklinde readme yi yaz
 User wants me to write the README as a single copy/paste block, probably without any of the surrounding explanation. Let me give them a clean, ready-to-use README.md content in one block.
 README.md  tek para, kopyala-yaptr
 
-cd ~/Desktop/Bioinfo-/01-bulk-rnaseq yap, sonra:
 
 bash
 nano README.md
@@ -470,8 +469,8 @@ Alignment: None. Salmon is alignment-free.
 ## How to Run
 
 ```bash
-git clone https://github.com/muberrakarakaya/Bioinfo-.git
-cd Bioinfo-/01-bulk-rnaseq
+git clone https://github.com/muberrakarakaya/bioinformatics-pipelines.git
+cd bioinformatics-pipelines/01-bulk-rnaseq
 
 bash scripts/00_setup.sh
 conda activate rnaseq

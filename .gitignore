@@ -54,9 +54,14 @@ Thumbs.db
 *.fastq.gz
 
 # Data folders
-**/data/raw/
+**/data/raw/*
+**/data/processed/*
 
 # Python (for future scRNA-seq with Scanpy)
 __pycache__/
 *.py[cod]
 .ipynb_checkpoints/
+
+# Exception: keep .gitkeep files inside data folders
+!**/data/raw/.gitkeep
+!**/data/processed/.gitkeep

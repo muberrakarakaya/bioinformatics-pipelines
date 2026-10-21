@@ -43,3 +43,20 @@ Thumbs.db
 01-bulk-rnaseq/renv/library/
 01-bulk-rnaseq/renv/staging/
 01-bulk-rnaseq/renv/sandbox/
+
+# General Bioinformatics Outputs
+*.bam
+*.bai
+*.sam
+*.vcf
+*.vcf.gz
+*.fastq
+*.fastq.gz
+
+# Data folders
+**/data/raw/
+
+# Python (for future scRNA-seq with Scanpy)
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/

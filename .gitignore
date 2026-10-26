@@ -65,3 +65,6 @@ __pycache__/
 # Exception: keep .gitkeep files inside data folders
 !**/data/raw/.gitkeep
 !**/data/processed/.gitkeep
+
+# VCF index files
+*.csi

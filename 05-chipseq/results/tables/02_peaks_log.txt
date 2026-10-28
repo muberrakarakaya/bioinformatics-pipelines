@@ -1,0 +1,54 @@
+=== Calling peaks with MACS3 (no input control) ===
+INFO  @ 28 Oct 2026 18:31:10: [36 MB] Execution: requested=8, source=default, available=8, threads=8 (including caller), process_backend=auto, max_process_workers=7 
+INFO  @ 28 Oct 2026 18:31:10: [36 MB] 
+# Command line: callpeak -t data/processed/chip.sorted.bam -f BAMPE -g 4.6e7 -n chip_h3k4me3 --outdir results/peaks -q 0.01 --nomodel --extsize 200
+# ARGUMENTS LIST:
+# name = chip_h3k4me3
+# format = BAMPE
+# ChIP-seq file = ['data/processed/chip.sorted.bam']
+# control file = None
+# effective genome size = 4.60e+07
+# band width = 300
+# model fold = [5, 50]
+# qvalue cutoff = 1.00e-02
+# The maximum gap between significant sites is assigned as the read length/tag size.
+# The minimum length of peaks is assigned as the predicted fragment length "d".
+# Larger dataset will be scaled towards smaller dataset.
+# Range for calculating regional lambda is: 10000 bps
+# Broad region calling is off
+# Paired-End mode is on
+ 
+INFO  @ 28 Oct 2026 18:31:10: [36 MB] #1 read fragment files... 
+INFO  @ 28 Oct 2026 18:31:10: [36 MB] #1 read treatment fragments... 
+INFO  @ 28 Oct 2026 18:31:10: [108 MB]  1000000 fragments parsed 
+INFO  @ 28 Oct 2026 18:31:10: [108 MB]  2000000 fragments parsed 
+INFO  @ 28 Oct 2026 18:31:11: [108 MB] 2868881 fragments have been read. 
+INFO  @ 28 Oct 2026 18:31:11: [108 MB] #1 mean fragment size is determined as 144.4 bp from treatment 
+INFO  @ 28 Oct 2026 18:31:11: [108 MB] #1 fragment size = 144.4 
+INFO  @ 28 Oct 2026 18:31:11: [108 MB] #1  total fragments in treatment: 2868881 
+INFO  @ 28 Oct 2026 18:31:11: [108 MB] #1 user defined the maximum fragments... 
+INFO  @ 28 Oct 2026 18:31:11: [108 MB] #1 filter out redundant fragments by allowing at most 1 identical fragment(s) 
+INFO  @ 28 Oct 2026 18:31:11: [108 MB] #1  fragments after filtering in treatment: 1837313 
+INFO  @ 28 Oct 2026 18:31:11: [108 MB] #1  Redundant rate of treatment: 0.36 
+INFO  @ 28 Oct 2026 18:31:11: [108 MB] #1 finished! 
+INFO  @ 28 Oct 2026 18:31:11: [108 MB] #2 Build Peak Model... 
+INFO  @ 28 Oct 2026 18:31:11: [108 MB] #2 Skipped... 
+INFO  @ 28 Oct 2026 18:31:11: [108 MB] #3 Call peaks... 
+INFO  @ 28 Oct 2026 18:31:11: [108 MB] #3 Pre-compute pvalue-qvalue table... 
+INFO  @ 28 Oct 2026 18:31:11: [108 MB] Peak process backend: serial (automatic fork requires Linux) 
+INFO  @ 28 Oct 2026 18:31:12: [285 MB] #3 Call peaks for each chromosome... 
+INFO  @ 28 Oct 2026 18:31:12: [285 MB] Peak process backend: serial (automatic fork requires Linux) 
+INFO  @ 28 Oct 2026 18:31:12: [316 MB] #4 Write output xls file... results/peaks/chip_h3k4me3_peaks.xls 
+INFO  @ 28 Oct 2026 18:31:12: [317 MB] #4 Write peak in narrowPeak format file... results/peaks/chip_h3k4me3_peaks.narrowPeak 
+INFO  @ 28 Oct 2026 18:31:12: [317 MB] #4 Write summits bed file... results/peaks/chip_h3k4me3_summits.bed 
+INFO  @ 28 Oct 2026 18:31:12: [318 MB] Done! 
+
+=== Peak Statistics ===
+Total peaks: 5159
+
+=== Top 5 peaks (chr, start, end, fold, -log10q) ===
+chr21	5010683	5010879	8.85009	36.5771
+chr21	5022222	5022471	3.09753	4.60655
+chr21	5027003	5027165	5.90006	18.0598
+chr21	5031161	5031322	12.3901	62.6389
+chr21	5032342	5032551	5.01505	13.2742

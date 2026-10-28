@@ -1,0 +1,14 @@
+=== Step 1: BAM -> BigWig (RPKM normalized) ===
+
+=== Step 2: Prepare BED from peaks ===
+BED file peaks:     5159
+
+=== Step 3: Compute matrix around peak centers ===
+
+=== Step 4: Generate heatmap ===
+
+=== Step 5: Generate profile plot ===
+
+=== Done. Figures ===
+-rw-r--r--@ 1 zehrakarakaya  staff   483K Oct 28 18:32 results/figures/chip_heatmap.png
+-rw-r--r--@ 1 zehrakarakaya  staff    34K Oct 28 18:32 results/figures/chip_profile.png

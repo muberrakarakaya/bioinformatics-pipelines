@@ -1,20 +1,20 @@
-# 🧬 Bioinformatics Pipelines Portfolio
+# Bioinformatics Pipelines Portfolio
 
 A comprehensive collection of **five reproducible bioinformatics pipelines** covering transcriptomics, single-cell analysis, genomics, mitochondrial genetics, and epigenomics.
 
-**Status:** ✅ Complete — All 5 modules finished
+**Status:** Complete — All 5 modules finished
 
-## 📊 Modules Overview
+## Modules Overview
 
 | # | Module | Type | Description | Status |
-|---|---|---|---|---|
-| 01 | [Bulk RNA-seq](01-bulk-rnaseq/) | 🧬 Transcriptomics | Airway smooth muscle + dexamethasone (GSE52778). Salmon + DESeq2 + GO/KEGG. | ✅ |
-| 02 | [Single Cell RNA-seq](02-single-cell-rnaseq/) | 🔬 Single Cell | PBMC 3k immune cells. Seurat QC, clustering, and cell type annotation. | ✅ |
-| 03 | [DNA Variant Analysis](03-dna-variant/) | 🧪 Genomics | Human chr22 germline variant calling. BWA + bcftools. | ✅ |
-| 04 | [mtDNA Variant Analysis](04-mtdna-variant/) | 🧫 Mitochondrial | Heteroplasmy detection in mitochondrial DNA. VAF calculation. | ✅ |
-| 05 | [ChIP-seq Analysis](05-chipseq/) | 🧬 Epigenomics | H3K4me3 active promoters in K562. Bowtie2 + MACS3 + deepTools. | ✅ |
+|---|--------|------|-------------|--------|
+| 01 | [Bulk RNA-seq](01-bulk-rnaseq/) | Transcriptomics | Airway smooth muscle + dexamethasone (GSE52778). Salmon + DESeq2 + GO/KEGG. | Complete |
+| 02 | [Single Cell RNA-seq](02-single-cell-rnaseq/) | Single Cell | PBMC 3k immune cells. Seurat QC, clustering, and cell type annotation. | Complete |
+| 03 | [DNA Variant Analysis](03-dna-variant/) | Genomics | Human chr22 germline variant calling. BWA + bcftools. | Complete |
+| 04 | [mtDNA Variant Analysis](04-mtdna-variant/) | Mitochondrial | Heteroplasmy detection in mitochondrial DNA. VAF calculation. | Complete |
+| 05 | [ChIP-seq Analysis](05-chipseq/) | Epigenomics | H3K4me3 active promoters in K562. Bowtie2 + MACS3 + deepTools. | Complete |
 
-## 🎯 Why This Portfolio?
+## Why This Portfolio?
 
 This repository demonstrates hands-on experience with **five different omics technologies**, each addressing a distinct biological question:
 
@@ -24,33 +24,35 @@ This repository demonstrates hands-on experience with **five different omics tec
 4. **mtDNA Variant** — How much mitochondrial heteroplasmy is present?
 5. **ChIP-seq** — Where do transcription factors or histone marks bind?
 
-Together, they cover the **central dogma** (DNA → RNA → Protein → Function) from a systems biology perspective.
+Together, they cover the **central dogma** (DNA to RNA to Protein to Function) from a systems biology perspective.
 
-## 🔑 Key Achievements
+## Key Achievements
 
 - **5 complete pipelines** — from raw data to biological interpretation
 - **Reproducible** — `renv.lock`, conda environments, versioned scripts
-- **Low-resource** — all modules run on a laptop with < 8 GB RAM
+- **Low-resource** — all modules run on a laptop with less than 8 GB RAM
 - **Documented** — detailed README, notes, and figures for each module
 - **Validated** — top findings reproduce published literature (e.g., CRISPLD2 in asthma)
 
-## 📁 Repository Structure
+## Repository Structure
 
 <pre><code>
 bioinformatics-pipelines/
 ├── README.md                    # This file
+├── LICENSE                      # MIT License
+├── CITATION.cff                 # Citation metadata
 ├── .gitignore
 │
 ├── 01-bulk-rnaseq/              # Bulk transcriptomics
 │   ├── README.md
-│   ├── scripts/                 # 9 scripts (setup → enrichment)
+│   ├── scripts/                 # 9 scripts (setup to enrichment)
 │   ├── results/                 # PCA, volcano, heatmap, GO plots
 │   ├── notes/                   # Interpretation documents
 │   └── renv.lock                # R package versions
 │
 ├── 02-single-cell-rnaseq/       # Single cell analysis
 │   ├── README.md
-│   ├── scripts/                 # 6 scripts (QC → annotation)
+│   ├── scripts/                 # 6 scripts (QC to annotation)
 │   ├── results/                 # UMAP, dotplot, marker tables
 │   └── notes/
 │
@@ -70,7 +72,7 @@ bioinformatics-pipelines/
     └── results/                 # Peaks, heatmap, profile
 </code></pre>
 
-## 🛠️ Global Prerequisites
+## Global Prerequisites
 
 - **OS:** macOS / Linux
 - **R:** >= 4.5
@@ -78,7 +80,7 @@ bioinformatics-pipelines/
 - **Disk:** ~30 GB free (for reference genomes and BAMs)
 - **RAM:** 8 GB minimum (all modules tested on 8 GB MacBook)
 
-## 🚀 Quick Start
+## Quick Start
 
 Each module is self-contained. Choose one and follow its README:
 
@@ -89,7 +91,7 @@ cat README.md          # Full instructions
 bash scripts/00_setup.sh
 </code></pre>
 
-## 🔬 Scientific Highlights
+## Scientific Highlights
 
 ### Bulk RNA-seq
 - **572 DE genes** in airway smooth muscle after dexamethasone treatment
@@ -98,7 +100,7 @@ bash scripts/00_setup.sh
 
 ### Single Cell RNA-seq
 - **~2,600 cells** after QC filtering
-- **9 clusters** → 8 annotated cell types (CD4 T, CD8 T, B, NK, Monocytes, DC, Platelets)
+- **9 clusters** mapped to 8 annotated cell types (CD4 T, CD8 T, B, NK, Monocytes, DC, Platelets)
 - Clean separation of immune populations in UMAP
 
 ### DNA Variant
@@ -115,7 +117,7 @@ bash scripts/00_setup.sh
 - Clean TSS-centered heatmap and profile
 - Validates the canonical active-promoter signature
 
-## 📚 Tools Used
+## Tools Used
 
 | Category | Tools |
 |----------|-------|
@@ -126,14 +128,22 @@ bash scripts/00_setup.sh
 | **Visualization** | ggplot2, pheatmap, deepTools, EnhancedVolcano |
 | **Reproducibility** | conda, renv, Git |
 
-## 👩‍💻 Author
+## Datasets and References
 
-**Müberra Karakaya**
-[GitHub Profile](https://github.com/muberrakarakaya)
+- **GSE52778** — Himes BE, et al. (2014) RNA-Seq transcriptome profiling identifies CRISPLD2 as a glucocorticoid responsive gene. *PLoS ONE* 9:e92446.
+- **PBMC 3k** — 10x Genomics public dataset (https://support.10xgenomics.com/single-cell-gene-expression/datasets)
+- **SRR8483574** — Human WGS reads from NCBI SRA
+- **SRR6028118** — K562 H3K4me3 ChIP-seq from ENCODE
 
-## 📄 License
+## Author
 
-MIT — free to use, modify, and distribute with attribution.
+**Muberra Karakaya**
+- GitHub: [muberrakarakaya](https://github.com/muberrakarakaya)
+- ORCID: [0009-0009-8933-6697](https://orcid.org/0009-0009-8933-6697)
+
+## License
+
+MIT — free to use, modify, and distribute with attribution. See [LICENSE](LICENSE) for details.
 
 ## Acknowledgments
 
@@ -141,4 +151,19 @@ MIT — free to use, modify, and distribute with attribution.
 - **10x Genomics** — PBMC 3k dataset
 - **ENCODE Project** — ChIP-seq data (SRR6028118)
 - **NCBI SRA** — Raw sequencing data
-- **Bioconductor & Bioconda** communities — Open-source tools
+- **Bioconductor and Bioconda** communities — Open-source tools
+- **Satija Lab** — Seurat framework
+- **COMBINE Lab** — Salmon quantifier
+- **Broad Institute** — GATK and bcftools ecosystem
+
+## Citation
+
+If you use this software or the results in your work, please cite:
+
+<pre><code>
+Karakaya, M. (2026). Bioinformatics Pipelines: Five Complete Omics Workflows
+(Version v1.0.0) [Computer software].
+https://github.com/muberrakarakaya/bioinformatics-pipelines
+</code></pre>
+
+A `CITATION.cff` file is included for automatic citation formatting on GitHub.

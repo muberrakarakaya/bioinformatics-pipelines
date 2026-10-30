@@ -1,0 +1,62 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Bioinformatics Pipelines: Five Complete Omics Workflows"
+abstract: "A comprehensive portfolio of five reproducible bioinformatics pipelines covering bulk RNA-seq, single-cell RNA-seq, DNA variant calling, mitochondrial heteroplasmy analysis, and ChIP-seq epigenomics."
+authors:
+  - family-names: "Karakaya"
+    given-names: "Müberra"
+    orcid: "https://orcid.org/0009-0009-8933-6697"
+date-released: "2026-10-30"
+version: "1.0.0"
+license: MIT
+repository-code: "https://github.com/muberrakarakaya/bioinformatics-pipelines"
+keywords:
+  - bioinformatics
+  - rna-seq
+  - single-cell
+  - variant-calling
+  - chip-seq
+  - multi-omics
+references:
+  - type: software
+    title: "Seurat: Tools for Single Cell Genomics"
+    authors:
+      - name: "Satija Lab"
+    repository-code: "https://github.com/satijalab/seurat"
+  - type: software
+    title: "DESeq2"
+    authors:
+      - name: "Love MI"
+      - name: "Huber W"
+      - name: "Anders S"
+    doi: "10.18129/B9.bioc.DESeq2"
+  - type: software
+    title: "Salmon"
+    authors:
+      - name: "Patro R"
+      - name: "Duggal G"
+      - name: "Love MI"
+      - name: "Irizarry RA"
+      - name: "Kingsford C"
+    doi: "10.1038/nmeth.4197"
+  - type: software
+    title: "BWA"
+    authors:
+      - name: "Li H"
+      - name: "Durbin R"
+    doi: "10.1093/bioinformatics/btp324"
+  - type: software
+    title: "MACS3"
+    authors:
+      - name: "Zhang Y"
+      - name: "Liu T"
+      - name: "Meyer CA"
+      - name: "Eeckhoute J"
+      - name: "Johnson DS"
+      - name: "Bernstein BE"
+      - name: "Nusbaum C"
+      - name: "Myers RM"
+      - name: "Brown M"
+      - name: "Li W"
+      - name: "Liu XS"
+    doi: "10.1186/gb-2008-9-9-r137"

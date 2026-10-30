@@ -68,3 +68,6 @@ __pycache__/
 
 # VCF index files
 *.csi
+
+# Local portfolio report (not for GitHub)
+multiomics_report.html
